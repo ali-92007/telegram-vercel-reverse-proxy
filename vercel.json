@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
@@ -5,11 +6,5 @@
     "api/[...path].js": {
       "maxDuration": 60
     }
-  },
-  "rewrites": [
-    {
-      "source": "/bot/:path*",
-      "destination": "/api/bot/:path*"
-    }
-  ]
+  }
 }
