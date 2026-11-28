@@ -8,7 +8,7 @@
   },
   "rewrites": [
     {
-      "source": "/bot/:path*",
+      "source": "/:path*",
       "destination": "/api/proxy?telegramPath=:path*"
     }
   ]
