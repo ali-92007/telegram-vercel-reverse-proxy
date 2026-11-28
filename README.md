@@ -1,30 +1,32 @@
-# Telegram Bot API Reverse Proxy for Vercel
+# Telegram Bot API Reverse Proxy for Vercel (v2)
+
+This version uses a single fixed Vercel function (`api/proxy.js`) and a rewrite from `/bot/...` to that function. It avoids catch-all function routing.
 
 ## Deploy
-1. Upload this folder to a GitHub repository (or import the ZIP contents into Vercel).
-2. In Vercel, set Framework Preset to **Other** and Root Directory to the project root.
-3. No build command and no output directory are required.
-4. Optionally add `PROXY_SECRET` in Project Settings → Environment Variables, then redeploy.
+- Import this project into Vercel.
+- Framework Preset: Other.
+- Root Directory: project root.
+- Build Command and Output Directory: leave unset/default.
+- Optional but strongly recommended: set `PROXY_SECRET` in Environment Variables, then redeploy.
 
-## Use
-Telegram-compatible URL:
-`https://YOUR-PROJECT.vercel.app/bot<BOT_TOKEN>/sendMessage`
-
-If `PROXY_SECRET` is configured, send:
-`X-Proxy-Secret: YOUR_SECRET`
-
-Health check:
+## Test
+Health:
 `https://YOUR-PROJECT.vercel.app/api/health`
+
+Telegram:
+`https://YOUR-PROJECT.vercel.app/bot<BOT_TOKEN>/getMe`
+
+If `PROXY_SECRET` is set, send header `X-Proxy-Secret: YOUR_SECRET`.
 
 Example:
 ```bash
-curl -X POST 'https://YOUR-PROJECT.vercel.app/bot<BOT_TOKEN>/getMe' \
+curl 'https://YOUR-PROJECT.vercel.app/bot<BOT_TOKEN>/getMe' \
   -H 'X-Proxy-Secret: YOUR_SECRET'
 ```
 
 ## Notes
-- Supports GET and POST and streams request/response bodies, including multipart uploads within Vercel's platform limits.
-- Vercel Functions have request size, duration, and platform limits. This is not suitable for large file uploads or long-polling `getUpdates`.
-- Do not leave this proxy unauthenticated: anyone who knows a bot token could use the endpoint to operate that bot.
-- The proxy does not store bot tokens in environment variables; the token is taken from each incoming URL.
-- Vercel must be able to reach `api.telegram.org` from its outbound network. Deployment success does not guarantee Telegram connectivity.
+- Tokens are supplied per request; no bot token is stored in Vercel environment variables.
+- Supports GET/POST and streams request/response bodies.
+- Vercel request-size and execution-duration limits still apply.
+- Do not expose this proxy without authentication. Anyone with access to it and a bot token can operate that bot.
+- A successful Vercel deployment does not guarantee that Vercel can connect to api.telegram.org.

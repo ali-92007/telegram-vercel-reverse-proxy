@@ -1,10 +1,15 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "functions": {
-    "api/[...path].js": {
+    "api/proxy.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/bot/:path*",
+      "destination": "/api/proxy?telegramPath=:path*"
+    }
+  ]
 }
