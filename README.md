@@ -1,4 +1,4 @@
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/YOUR_USERNAME/telegram-vercel-reverse-proxy)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/ali-92007/telegram-vercel-reverse-proxy)
 # Telegram Bot API Reverse Proxy for Vercel (v2)
 
 This version uses a single fixed Vercel function (`api/proxy.js`) and a rewrite from `/bot/...` to that function. It avoids catch-all function routing.
