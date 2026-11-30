@@ -16,6 +16,7 @@ const BLOCKED_HEADERS = new Set([
 ]);
 
 module.exports = async function handler(req, res) {
+  /*
   if (req.method !== "GET" && req.method !== "POST") {
     res.setHeader("Allow", "GET, POST");
     return res.status(405).json({
@@ -23,6 +24,7 @@ module.exports = async function handler(req, res) {
       description: "Only GET and POST are supported"
     });
   }
+  */
 
   const secret = process.env.PROXY_SECRET;
   if (secret && req.headers["x-proxy-secret"] !== secret) {
