@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
     if (typeof path !== "string") path = "";
 
     // Expected rewritten value: bot<TOKEN>/<method>
-    const match = path.match(/^bot([0-9]+:[A-Za-z0-9_-]+)\/([A-Za-z0-9_]+)$/);
+    const match = path.match(/^(file\/)?bot([0-9]+:[A-Za-z0-9_-]+)\/([A-Za-z0-9_]+)$/);
 
     if (!match) {
       return res.status(400).json({
